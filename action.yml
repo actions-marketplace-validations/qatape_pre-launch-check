@@ -1,0 +1,56 @@
+name: QATape Pre-Launch Check
+author: QATape
+description: Scan staging or prod URLs for leaked API keys, missing CSP/HSTS headers, Supabase exposure, mobile viewport & SEO tags.
+branding:
+  icon: shield
+  color: yellow
+inputs:
+  url:
+    description: Public HTTPS staging, preview, or production URL to scan.
+    required: true
+  min-score:
+    description: Minimum passing pre-launch score from 0 to 100.
+    required: false
+    default: '70'
+  fail-on-secrets:
+    description: Fail the workflow immediately if exposed API keys or service-role secrets are detected in HTML or JS bundles.
+    required: false
+    default: 'true'
+  fail-on-fail:
+    description: Fail the workflow if any individual check returns fail, even when the overall score meets min-score.
+    required: false
+    default: 'false'
+  comment-pr:
+    description: Post or update a markdown report comment on pull requests.
+    required: false
+    default: 'true'
+  github-token:
+    description: GitHub token used to post pull request comments.
+    required: false
+    default: ${{ github.token }}
+  api-endpoint:
+    description: QATape scanner API endpoint.
+    required: false
+    default: https://qatape.com/api/scan
+  timeout-ms:
+    description: HTTP request timeout in milliseconds.
+    required: false
+    default: '20000'
+outputs:
+  score:
+    description: Overall pre-launch score from 0 to 100.
+  passed:
+    description: Whether the scan passed the configured thresholds (true or false).
+  secret-count:
+    description: Number of checks that flagged exposed client secrets (0 or 1).
+  supabase-detected:
+    description: Whether a public Supabase project URL was detected in client bundles (true or false).
+  badge-url:
+    description: Dynamic QATape SVG score badge URL for READMEs and PR comments.
+  fix-prompt:
+    description: Copy-paste remediation prompt summarizing all warnings and failures.
+  report-json:
+    description: Compact JSON scan payload returned by the scanner API.
+runs:
+  using: node20
+  main: src/index.mjs

@@ -1,0 +1,36 @@
+{
+  "name": "@qatape/pre-launch-check",
+  "version": "1.0.0",
+  "description": "Zero-dependency GitHub Action and CLI for pre-launch security headers, exposed secret scanning, Supabase RLS checks, mobile viewport, and SEO metadata.",
+  "type": "module",
+  "main": "src/index.mjs",
+  "bin": {
+    "qatape-check": "./src/index.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "github-action",
+    "qa",
+    "pre-launch",
+    "security-headers",
+    "secret-scanner",
+    "supabase",
+    "seo",
+    "ci"
+  ],
+  "homepage": "https://qatape.com/tools/pre-launch-scanner",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/qatape/pre-launch-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/qatape/pre-launch-check/issues"
+  },
+  "author": "QATape <support@qatape.com> (https://qatape.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version:
+          - '20'
+          - '22'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - run: npm test
+
+  smoke-scan:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: scan
+        uses: ./
+        with:
+          url: https://astro.build
+          min-score: '70'
+          fail-on-secrets: 'true'
+          comment-pr: 'false'
+      - run: |
+          echo "Score: ${{ steps.scan.outputs.score }}"
+          echo "Passed: ${{ steps.scan.outputs.passed }}"
+          echo "Badge: ${{ steps.scan.outputs.badge-url }}"
